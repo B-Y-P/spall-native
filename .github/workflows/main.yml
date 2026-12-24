@@ -26,7 +26,7 @@ jobs:
         run: |
           cd odin
           ./build_odin.sh
-          make -C vendor/stb/src
+          ./vendor/stb/src/build_stb.sh
           echo $PWD >> $GITHUB_PATH
         
       - name: Build Spall
@@ -42,7 +42,7 @@ jobs:
 
   build_osx_x86:
     name: OSX x86 Build and Test
-    runs-on: macos-13
+    runs-on: macos-15-intel
     steps:
       - name: Grab Spall Dependencies
         run: |
